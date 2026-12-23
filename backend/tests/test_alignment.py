@@ -3,7 +3,7 @@ import unittest
 from backend.algorithms import ScoringScheme, smith_waterman
 
 
-class SmithWatermanTests(unittest.TestCase):
+class AlignmentTests(unittest.TestCase):
     def test_finds_exact_local_match_and_source_coordinates(self):
         result = smith_waterman("ACGT", "TTACGTAA")
 

@@ -5,7 +5,7 @@ from .scoring import ScoringScheme
 
 
 @dataclass(frozen=True)
-class TracebackResult:
+class AlignmentTraceback:
     aligned_sequence_a: str
     aligned_sequence_b: str
     start_a: int
@@ -19,7 +19,7 @@ def traceback_alignment(
     end_a: int,
     end_b: int,
     scoring: ScoringScheme,
-) -> TracebackResult:
+) -> AlignmentTraceback:
     """Trace a local alignment, preferring diagonal, then up, then left on ties."""
     if len(score_matrix) != len(sequence_a) + 1 or any(
         len(row) != len(sequence_b) + 1 for row in score_matrix
@@ -53,7 +53,7 @@ def traceback_alignment(
         else:
             raise ValueError("score matrix is inconsistent with the scoring scheme")
 
-    return TracebackResult(
+    return AlignmentTraceback(
         aligned_sequence_a="".join(reversed(aligned_a)),
         aligned_sequence_b="".join(reversed(aligned_b)),
         start_a=i,

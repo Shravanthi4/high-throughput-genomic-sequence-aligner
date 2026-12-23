@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from .scoring import ScoringScheme
-from .traceback import traceback_alignment
+from .alignment_utils import traceback_alignment
 
 
 @dataclass(frozen=True)
@@ -58,15 +58,15 @@ def smith_waterman(
                 best_i = i
                 best_j = j
 
-    traceback = traceback_alignment(
+    alignment_trace = traceback_alignment(
         sequence_a, sequence_b, score_matrix, best_i, best_j, scoring
     )
     return AlignmentResult(
         score=best_score,
-        aligned_sequence_a=traceback.aligned_sequence_a,
-        aligned_sequence_b=traceback.aligned_sequence_b,
-        start_a=traceback.start_a,
+        aligned_sequence_a=alignment_trace.aligned_sequence_a,
+        aligned_sequence_b=alignment_trace.aligned_sequence_b,
+        start_a=alignment_trace.start_a,
         end_a=best_i,
-        start_b=traceback.start_b,
+        start_b=alignment_trace.start_b,
         end_b=best_j,
     )
